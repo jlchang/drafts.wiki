@@ -1,9 +1,7 @@
 ## Metadata file
-**Note:** Required for study visualization. 
 
-[Purpose](Metadata-File#Purpose)
+[Purpose](Metadata-File#Purpose)  
 [SCP Conventional File Format (recommended)](Metadata-File#scp-conventional-file-format)  
-  
 [Metadata Validation Rules](Metadata-File#Metadata-Validation-Rules)  
 [Required Conventional Metadata](Metadata-File#Required-Conventional-Metadata) 
 [Example Conventional Metadata File](Metadata-File#Example-Conventional-Metadata-File) 
@@ -12,6 +10,8 @@
 
 # Purpose
 This file provides metadata describing cells in the study. The metadata provided in this file are interpreted as either "group" (categorical/factor) or "numeric" (continuous) data. These metadata are available throughout the visualization portal. Metadata will be available to paint cell plots. Categorical metadata will paint the cells with discrete color panels (as discrete groups, each with their own color). Continuous metadata will paint cells as a gradient of color. These metadata not only determine color on plots of cells, but also are used when viewing genes across cells. If categorical metadata is currently being viewed and a gene is searched, the gene will be viewed as boxplots, each boxplot of cells a group in the metadata. If continuous metadata is currently being viewed, the gene will be plotted against the metadata as a scatter plot. There is no restriction on the number of metadata to make available. These metadata will be globally available to all plots; if you would like metadata to be restricted to a specific plot of cells, include it in the cluster file used to make that specific plot.
+
+**Note:** Required for study visualization. 
 
 # SCP Conventional File Format
 The Single Cell Portal Metadata Convention defines a set of metadata terms that are intended to be used in a consistent manner across participating studies within the Portal. Where possible, the Metadata Convention uses established biomedical ontologies for the communication of complex domain information in a clear and concise manner. For simpler concepts, controlled lists of terms are used to ensure the data is uniform across participating studies.  
