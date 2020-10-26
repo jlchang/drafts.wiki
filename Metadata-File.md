@@ -1,6 +1,7 @@
 ## Metadata file
 
-[Purpose](Metadata-File#Purpose)   
+[Purpose](Metadata-File#Purpose)  
+
 [SCP Conventional File Format (recommended)](Metadata-File#scp-conventional-file-format)
 * [Required Conventional Metadata](Metadata-File#Required-Conventional-Metadata)  
 * [Metadata Validation Rules](Metadata-File#Metadata-Validation-Rules)  
