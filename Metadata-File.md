@@ -34,7 +34,7 @@ Conventional metadata files must:
 * be uploaded to the Portal with [Metadata Validation](Metadata-File#Metadata-Validation)  
 
 # Required Conventional Metadata  
-Studies uploaded using the SCP [Metadata convention](https://github.com/broadinstitute/scp-ingest-pipeline/blob/development/schema/alexandria_convention/alexandria_convention_schema.tsv) must include the following required metadata:
+Studies uploaded using the SCP Metadata convention must include the following required metadata:
 
 Metadata Name | Content | Description
 ---- |:----:| :----
@@ -61,6 +61,7 @@ Metadata Name | Type | Description
 cell_type | ontology | ontology identifier from [Cell Ontology](https://www.ebi.ac.uk/ols/ontologies/cl)
 cell_type__ontology_label | ontology_label | ontology label from [Cell Ontology](https://www.ebi.ac.uk/ols/ontologies/cl)
 
+Additional optional convention metadata are listed in the SCP [Metadata convention](https://github.com/broadinstitute/scp-ingest-pipeline/blob/development/schema/alexandria_convention/alexandria_convention_schema.tsv) 
 
 # Metadata Validation Rules  
 Metadata files uploaded using the SCP Metadata convention are validated for the following properties:
