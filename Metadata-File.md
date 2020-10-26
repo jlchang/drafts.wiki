@@ -79,10 +79,7 @@ Metadata files uploaded using the SCP Metadata convention are validated for the 
 # Example Conventional Metadata File 
 [Example Conventional Metadata File](https://raw.githubusercontent.com/broadinstitute/single_cell_portal/master/demo_data/mc_compliant_metadata_example.tsv) 
 
-The example conventional metadata file demonstrates a study with 5 samples from 3 donors.
-The "mouse1" donor contributed two samples "mm1_lymph" and "mm1_blood".
-The sample collection had both normal (PATO_0000461) samples and disease samples.
-The cells in this metadata file were annotated with the optional cell_type metadata, so that cells from this study may be findable through the Cell Type facet of advanced search.
+The example conventional metadata file demonstrates a study with 5 samples from 3 donors. The "mouse1" donor contributes two samples "mm1_lymph" and "mm1_blood". The sample collection had both normal (PATO_0000461) samples and disease samples. The cells in this metadata file were annotated with the optional cell_type metadata, so that cells from this study may be findable through the Cell Type facet of advanced search.
 
 # Metadata Validation  
 ## How to upload your metadata file with the metadata convention (File upload wizard interface):
