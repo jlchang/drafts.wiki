@@ -88,7 +88,7 @@ To validate your metadata file against the metadata convention, select the "yes"
 
 # Basic Metadata File Format
 
-This is a tab delimited file with one required column and two required rows.
+The basic SCP metadata file format is a tab delimited file with one required column and two required rows.
 
 _Columns:_ The first column is required and contains cell names; one should include all cells given in the expression file. Additional columns are different metadata to be viewed. **Please note, cell names should match other cell names in other study files**
 
