@@ -43,7 +43,7 @@ biosample_id | string | unique identifier for each sample in the study
 donor_id | string | unique identifier for each biosample donor in the study
 species | ontology | ontology identifier from [NCBItaxon](https://www.ebi.ac.uk/ols/ontologies/ncbitaxon)
 species__ontology_label | ontology_label | ontology label from [NCBItaxon](https://www.ebi.ac.uk/ols/ontologies/ncbitaxon)
-disease | ontology | ontology identifier from [MONDO](https://www.ebi.ac.uk/ols/ontologies/mondo) or [PATO](https://www.ebi.ac.uk/ols/ontologies/pato) (if no disease, use ontology ID "normal")
+disease | ontology | ontology identifier from [MONDO](https://www.ebi.ac.uk/ols/ontologies/mondo) or [PATO](https://www.ebi.ac.uk/ols/ontologies/pato) (if no disease, use ontology ID "PATO_0000461")
 disease__ontology_label | ontology_label | ontology label from [MONDO](https://www.ebi.ac.uk/ols/ontologies/mondo) or [PATO](https://www.ebi.ac.uk/ols/ontologies/pato) (if no disease, use ontology label "normal")
 organ | ontology | ontology identifier from [Uberon](https://www.ebi.ac.uk/ols/ontologies/uberon)
 organ__ontology_label | ontology_label | ontology label from [Uberon](https://www.ebi.ac.uk/ols/ontologies/uberon)
