@@ -39,7 +39,7 @@ To validate your metadata file against the metadata convention, select the "yes"
 ![](https://github.com/broadinstitute/single_cell_portal/blob/master/site_figures/metadata_convention/upload_with_metadata_convention.png)  
 
 # Required Conventional Metadata  
-Studies uploaded using the SCP Metadata convention must include the following required metadata:
+Studies uploaded using the SCP [Metadata convention](https://github.com/broadinstitute/scp-ingest-pipeline/blob/development/schema/alexandria_convention/alexandria_convention_schema.tsv) must include the following required metadata:
 
 Metadata Name | Type | Description
 ---- |:----:| :----
@@ -47,14 +47,20 @@ Name | string | unique identifier for each cell in the study, must be first colu
 biosample_id | string | unique identifier for each sample in the study
 donor_id | string | unique identifier for each biosample donor in the study
 species | ontology | ontology identifier from [NCBItaxon](https://www.ebi.ac.uk/ols/ontologies/ncbitaxon)
-disease | ontology | ontology identifier from [MONDO](https://www.ebi.ac.uk/ols/ontologies/mondo) or [PATO](https://www.ebi.ac.uk/ols/ontologies/pato) (if no disease, use ontology ID PATO_0000461 "normal")
+species__ontology_label | ontology_label | ontology label from [NCBItaxon](https://www.ebi.ac.uk/ols/ontologies/ncbitaxon)
+disease | ontology | ontology identifier from [MONDO](https://www.ebi.ac.uk/ols/ontologies/mondo) or [PATO](https://www.ebi.ac.uk/ols/ontologies/pato) (if no disease, use ontology ID "normal")
+disease__ontology_label | ontology_label | ontology label from [MONDO](https://www.ebi.ac.uk/ols/ontologies/mondo) or [PATO](https://www.ebi.ac.uk/ols/ontologies/pato) (if no disease, use ontology label "normal")
 organ | ontology | ontology identifier from [Uberon](https://www.ebi.ac.uk/ols/ontologies/uberon)
+organ__ontology_label | ontology_label | ontology label from [Uberon](https://www.ebi.ac.uk/ols/ontologies/uberon)
 library_preparation_protocol | ontology | ontology identifier from [Experimental Factor ontology:library preparation](https://www.ebi.ac.uk/ols/ontologies/efo/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000711)
+library_preparation_protocol__ontology_label | ontology_label | ontology label from [Experimental Factor ontology:library preparation](https://www.ebi.ac.uk/ols/ontologies/efo/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000711)
 sex | controlled list (enum) | one of ["male", "female", "mixed", "unknown"]
-biosample_type | controlled list (enum) | one of ["CellLine","DerivedType_Organoid","DerivedType_InVitroDifferentiated","DerivedType_InducedPluripotentStemCell","PrimaryBioSample","PrimaryBioSample_BodyFluid","PrimaryBioSample_CellFreeDNA","PrimaryBioSample_PrimaryCell","PrimaryBioSample_PrimaryCulture","PrimaryBioSample_Stool","PrimaryBioSample_Tissue"]  
-
-
-Required ontology metadata must include corresponding ontology labels with column header &lt;ontology&gt;__ontology_label
+ 
+# Recommended Conventional Metadata 
+Metadata Name | Type | Description
+---- |:----:| :----
+cell_type | ontology | ontology identifier from [Cell Ontology](https://www.ebi.ac.uk/ols/ontologies/cl)
+cell_type__ontology_label | ontology_label | ontology label from [Cell Ontology](https://www.ebi.ac.uk/ols/ontologies/cl)
 
 # Basic Metadata File Format
 
