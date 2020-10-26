@@ -1,3 +1,63 @@
+## Metadata file
+
+**Purpose:** This file provides metadata describing cells in the study. The metadata provided in this file are interpreted as either "group" (categorical/factor) or "numeric" (continuous) data. These metadata are available throughout the visualization portal. Metadata will be available to paint cell plots. Categorical metadata will paint the cells with discrete color panels (as discrete groups, each with their own color). Continuous metadata will paint cells as a gradient of color. These metadata not only determine color on plots of cells, but also are used when viewing genes across cells. If categorical metadata is currently being viewed and a gene is searched, the gene will be viewed as boxplots, each boxplot of cells a group in the metadata. If continuous metadata is currently being viewed, the gene will be plotted against the metadata as a scatter plot. There is no restriction on the number of metadata to make available. These metadata will be globally available to all plots; if you would like metadata to be restricted to a specific plot of cells, include it in the cluster file used to make that specific plot.
+
+**Note:** Required for study visualization.  
+[Format](Metadata-File#Format)  
 [Metadata Convention](Metadata-File#metadata-convention)  
-[Foo](Home#TestB)  
+[Example Conventional Metadata File](Metadata-File#Example-Conventional-Metadata-File)  
+[Metadata Validation Rules](Metadata-File#Metadata-Validation-Rules)  
+[Required Conventional Metadata](Metadata-File#Required-Conventional-Metadata)  
+[](Metadata-File#)  
+
+# Format
+
+This is a tab delimited file with one required column and two required rows.
+
+_Columns:_ The first column is required and contains cell names; one should include all cells given in the expression file. Additional columns are different metadata to be viewed. **Please note, cell names should match other cell names in other study files**
+
+_Rows:_ The first of the two rows starts with the entry "NAME", after this the name of the metadata contained in each column is given. This is the name users will see and select in the portal. The second row starts with "TYPE" and then contains the value "group" or "numeric" describing the column of metadata. Additional rows describe a cell, given first a cell name and then metadata entries. The cell names should match cell names in other files. Please try to use descriptive metadata, naming groups in ways others will understand as they view them. Please use alphanumeric characters; underscores are also valid.
+
+[Example Basic Metadata File](https://raw.githubusercontent.com/broadinstitute/single_cell_portal/master/demo_data/metadata_example.txt)
+
+
 # Metadata Convention
+The Single Cell Portal Metadata Convention defines a set of metadata terms that are intended to be used in a consistent manner across participating studies within the Portal. Where possible, the Metadata Convention uses established biomedical ontologies for the communication of complex domain information in a clear and concise manner. For simpler concepts, controlled lists of terms are used to ensure the data is uniform across participating studies.  
+
+While usage of the SCP Metadata Convention is optional, using the SCP Metadata Convention will enable your data to be discovered through our upcoming advanced metadata search interface. When metadata files for an SCP study are ingested using the SCP Metadata Convention, extra validation steps are applied to ensure your metadata conforms to the requirements of the metadata convention. Note that non-Metadata Convention metadata is not stored for advanced metadata search. 
+
+# Example Conventional Metadata File  
+# Metadata Validation Rules  
+Metadata files uploaded using the SCP Metadata convention are validated for the following properties:
+* Metadata names 
+  * must exactly match name in metadata convention for metadata to be added to the query database
+  * non-metadata convention names may only have alphanumeric characters or underscore
+* Ontology terms must
+  * be correctly formatted ("&lt;ontology name&gt;_&lt;numeric ID&gt;" or "&lt;ontology name&gt;:&lt;numeric ID&gt;") 
+    * example: MONDO_0000001 or MONDO:0000001
+  * exist in the expected metadata ontology, validated through [EBI OLS](https://www.ebi.ac.uk/ols/index).
+  * supply the human-readable label ontology label for the provided ontology ID, if the metadata is Required (&lt;metadata attribute&gt;__ontology_label &lt;- note the usage of double underscore) 
+* Ontology labels must exactly match the label in [EBI OLS](https://www.ebi.ac.uk/ols/index)
+* Metadata with controlled lists (type = enum) must match one of the enumerated values.
+* Metadata provided must match their type declarations in the metadata convention.
+
+# Metadata Validation  
+## How to upload your metadata file with the metadata convention (File upload wizard interface):
+To validate your metadata file against the metadata convention, select the "yes" option.
+![](https://github.com/broadinstitute/single_cell_portal/blob/master/site_figures/metadata_convention/upload_with_metadata_convention.png)
+# Required Conventional Metadata  Studies uploaded using the SCP Metadata convention must include the following required metadata:
+
+Metadata Name | Type | Description
+---- |:----:| :----
+Name | string | unique identifier for each cell in the study, must be first column in metadata file
+biosample_id | string | unique identifier for each sample in the study
+donor_id | string | unique identifier for each biosample donor in the study
+species | ontology | ontology identifier from [NCBItaxon](https://www.ebi.ac.uk/ols/ontologies/ncbitaxon)
+disease | ontology | ontology identifier from [MONDO](https://www.ebi.ac.uk/ols/ontologies/mondo) or [PATO](https://www.ebi.ac.uk/ols/ontologies/pato) (if no disease, use ontology ID PATO_0000461 "normal")
+organ | ontology | ontology identifier from [Uberon](https://www.ebi.ac.uk/ols/ontologies/uberon)
+library_preparation_protocol | ontology | ontology identifier from [Experimental Factor ontology:library preparation](https://www.ebi.ac.uk/ols/ontologies/efo/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000711)
+sex | controlled list (enum) | one of ["male", "female", "mixed", "unknown"]
+biosample_type | controlled list (enum) | one of ["CellLine","DerivedType_Organoid","DerivedType_InVitroDifferentiated","DerivedType_InducedPluripotentStemCell","PrimaryBioSample","PrimaryBioSample_BodyFluid","PrimaryBioSample_CellFreeDNA","PrimaryBioSample_PrimaryCell","PrimaryBioSample_PrimaryCulture","PrimaryBioSample_Stool","PrimaryBioSample_Tissue"]  
+
+
+Required ontology metadata must include corresponding ontology labels with column header &lt;ontology&gt;__ontology_label
