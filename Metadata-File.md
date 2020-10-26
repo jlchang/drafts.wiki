@@ -1,3 +1,3 @@
-[Metadata Convention](Metadata‐File#Metadata‐Convention) 
-[Foo](Home#TestB) 
+[Metadata Convention](Metadata‐File#metadata‐convention)  
+[Foo](Home#TestB)  
 # Metadata Convention
