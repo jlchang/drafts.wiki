@@ -36,8 +36,10 @@ Metadata files uploaded using the SCP Metadata convention are validated for the 
 # Metadata Validation  
 ## How to upload your metadata file with the metadata convention (File upload wizard interface):
 To validate your metadata file against the metadata convention, select the "yes" option.
-![](https://github.com/broadinstitute/single_cell_portal/blob/master/site_figures/metadata_convention/upload_with_metadata_convention.png)
-# Required Conventional Metadata  Studies uploaded using the SCP Metadata convention must include the following required metadata:
+![](https://github.com/broadinstitute/single_cell_portal/blob/master/site_figures/metadata_convention/upload_with_metadata_convention.png)  
+
+# Required Conventional Metadata  
+Studies uploaded using the SCP Metadata convention must include the following required metadata:
 
 Metadata Name | Type | Description
 ---- |:----:| :----
