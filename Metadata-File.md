@@ -1,6 +1,6 @@
 ## Metadata file
 
-[Purpose](Metadata-File#Purpose)  
+[Purpose](Metadata-File#Purpose)   
 [SCP Conventional File Format (recommended)](Metadata-File#scp-conventional-file-format)
 * [Required Conventional Metadata](Metadata-File#Required-Conventional-Metadata)  
 * [Metadata Validation Rules](Metadata-File#Metadata-Validation-Rules)  
@@ -29,7 +29,7 @@ Conventional metadata files must:
 # Required Conventional Metadata  
 Studies uploaded using the SCP [Metadata convention](https://github.com/broadinstitute/scp-ingest-pipeline/blob/development/schema/alexandria_convention/alexandria_convention_schema.tsv) must include the following required metadata:
 
-Metadata Name | Type | Description
+Metadata Name | Content | Description
 ---- |:----:| :----
 Name | string | unique identifier for each cell in the study, must be first column in metadata file
 biosample_id | string | unique identifier for each sample in the study
@@ -43,6 +43,9 @@ organ__ontology_label | ontology_label | ontology label from [Uberon](https://ww
 library_preparation_protocol | ontology | ontology identifier from [Experimental Factor ontology:library preparation](https://www.ebi.ac.uk/ols/ontologies/efo/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000711)
 library_preparation_protocol__ontology_label | ontology_label | ontology label from [Experimental Factor ontology:library preparation](https://www.ebi.ac.uk/ols/ontologies/efo/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000711)
 sex | controlled list (enum) | one of ["male", "female", "mixed", "unknown"]
+
+biosample_id and donor_id are identifiers assigned by the study owner to associate cells in a study to their biosample and/or donor, respectively.  
+Inclusion of ontology_label metadata allow validation that the submitted ontology ID is the intended the ontology term.  
  
 # Recommended Conventional Metadata 
 Metadata Name | Type | Description
@@ -54,7 +57,7 @@ cell_type__ontology_label | ontology_label | ontology label from [Cell Ontology]
 # Metadata Validation Rules  
 Metadata files uploaded using the SCP Metadata convention are validated for the following properties:
 * Metadata names 
-  * must exactly match name in metadata convention for metadata to be added to the query database
+  * must exactly match Metadata Name in metadata convention for metadata to be added to the query database
   * non-metadata convention names may only have alphanumeric characters or underscore
 * Ontology terms must
   * be correctly formatted ("&lt;ontology name&gt;_&lt;numeric ID&gt;" or "&lt;ontology name&gt;:&lt;numeric ID&gt;") 
