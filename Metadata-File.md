@@ -1,42 +1,22 @@
 ## Metadata file
+**Note:** Required for study visualization. 
 
-**Purpose:** This file provides metadata describing cells in the study. The metadata provided in this file are interpreted as either "group" (categorical/factor) or "numeric" (continuous) data. These metadata are available throughout the visualization portal. Metadata will be available to paint cell plots. Categorical metadata will paint the cells with discrete color panels (as discrete groups, each with their own color). Continuous metadata will paint cells as a gradient of color. These metadata not only determine color on plots of cells, but also are used when viewing genes across cells. If categorical metadata is currently being viewed and a gene is searched, the gene will be viewed as boxplots, each boxplot of cells a group in the metadata. If continuous metadata is currently being viewed, the gene will be plotted against the metadata as a scatter plot. There is no restriction on the number of metadata to make available. These metadata will be globally available to all plots; if you would like metadata to be restricted to a specific plot of cells, include it in the cluster file used to make that specific plot.
-
-**Note:** Required for study visualization.  
- 
+[Purpose](Metadata-File#Purpose)
 [SCP Conventional File Format (recommended)](Metadata-File#scp-conventional-file-format)  
-[Example Conventional Metadata File](Metadata-File#Example-Conventional-Metadata-File)  
+  
 [Metadata Validation Rules](Metadata-File#Metadata-Validation-Rules)  
-[Required Conventional Metadata](Metadata-File#Required-Conventional-Metadata)  
-[](Metadata-File#)  
+[Required Conventional Metadata](Metadata-File#Required-Conventional-Metadata) 
+[Example Conventional Metadata File](Metadata-File#Example-Conventional-Metadata-File) 
+[Metadata Validation](Metadata-File#Metadata-Validation)  
 [Basic Metadata File Format](Metadata-File#Basic-Metadata-File-Format) 
 
-
+# Purpose
+This file provides metadata describing cells in the study. The metadata provided in this file are interpreted as either "group" (categorical/factor) or "numeric" (continuous) data. These metadata are available throughout the visualization portal. Metadata will be available to paint cell plots. Categorical metadata will paint the cells with discrete color panels (as discrete groups, each with their own color). Continuous metadata will paint cells as a gradient of color. These metadata not only determine color on plots of cells, but also are used when viewing genes across cells. If categorical metadata is currently being viewed and a gene is searched, the gene will be viewed as boxplots, each boxplot of cells a group in the metadata. If continuous metadata is currently being viewed, the gene will be plotted against the metadata as a scatter plot. There is no restriction on the number of metadata to make available. These metadata will be globally available to all plots; if you would like metadata to be restricted to a specific plot of cells, include it in the cluster file used to make that specific plot.
 
 # SCP Conventional File Format
 The Single Cell Portal Metadata Convention defines a set of metadata terms that are intended to be used in a consistent manner across participating studies within the Portal. Where possible, the Metadata Convention uses established biomedical ontologies for the communication of complex domain information in a clear and concise manner. For simpler concepts, controlled lists of terms are used to ensure the data is uniform across participating studies.  
 
 While usage of the SCP Metadata Convention is optional, using the SCP Metadata Convention will enable your data to be discovered through our upcoming advanced metadata search interface. When metadata files for an SCP study are ingested using the SCP Metadata Convention, extra validation steps are applied to ensure your metadata conforms to the requirements of the metadata convention. Note that non-Metadata Convention metadata is not stored for advanced metadata search. 
-
-# Example Conventional Metadata File  
-# Metadata Validation Rules  
-Metadata files uploaded using the SCP Metadata convention are validated for the following properties:
-* Metadata names 
-  * must exactly match name in metadata convention for metadata to be added to the query database
-  * non-metadata convention names may only have alphanumeric characters or underscore
-* Ontology terms must
-  * be correctly formatted ("&lt;ontology name&gt;_&lt;numeric ID&gt;" or "&lt;ontology name&gt;:&lt;numeric ID&gt;") 
-    * example: MONDO_0000001 or MONDO:0000001
-  * exist in the expected metadata ontology, validated through [EBI OLS](https://www.ebi.ac.uk/ols/index).
-  * supply the human-readable label ontology label for the provided ontology ID, if the metadata is Required (&lt;metadata attribute&gt;__ontology_label &lt;- note the usage of double underscore) 
-* Ontology labels must exactly match the label in [EBI OLS](https://www.ebi.ac.uk/ols/index)
-* Metadata with controlled lists (type = enum) must match one of the enumerated values.
-* Metadata provided must match their type declarations in the metadata convention.
-
-# Metadata Validation  
-## How to upload your metadata file with the metadata convention (File upload wizard interface):
-To validate your metadata file against the metadata convention, select the "yes" option.
-![](https://github.com/broadinstitute/single_cell_portal/blob/master/site_figures/metadata_convention/upload_with_metadata_convention.png)  
 
 # Required Conventional Metadata  
 Studies uploaded using the SCP [Metadata convention](https://github.com/broadinstitute/scp-ingest-pipeline/blob/development/schema/alexandria_convention/alexandria_convention_schema.tsv) must include the following required metadata:
@@ -61,6 +41,28 @@ Metadata Name | Type | Description
 ---- |:----:| :----
 cell_type | ontology | ontology identifier from [Cell Ontology](https://www.ebi.ac.uk/ols/ontologies/cl)
 cell_type__ontology_label | ontology_label | ontology label from [Cell Ontology](https://www.ebi.ac.uk/ols/ontologies/cl)
+
+
+# Metadata Validation Rules  
+Metadata files uploaded using the SCP Metadata convention are validated for the following properties:
+* Metadata names 
+  * must exactly match name in metadata convention for metadata to be added to the query database
+  * non-metadata convention names may only have alphanumeric characters or underscore
+* Ontology terms must
+  * be correctly formatted ("&lt;ontology name&gt;_&lt;numeric ID&gt;" or "&lt;ontology name&gt;:&lt;numeric ID&gt;") 
+    * example: MONDO_0000001 or MONDO:0000001
+  * exist in the expected metadata ontology, validated through [EBI OLS](https://www.ebi.ac.uk/ols/index).
+  * supply the human-readable label ontology label for the provided ontology ID, if the metadata is Required (&lt;metadata attribute&gt;__ontology_label &lt;- note the usage of double underscore) 
+* Ontology labels must exactly match the label in [EBI OLS](https://www.ebi.ac.uk/ols/index)
+* Metadata with controlled lists (type = enum) must match one of the enumerated values.
+* Metadata provided must match their type declarations in the metadata convention.
+
+# Example Conventional Metadata File  
+
+# Metadata Validation  
+## How to upload your metadata file with the metadata convention (File upload wizard interface):
+To validate your metadata file against the metadata convention, select the "yes" option.
+![](https://github.com/broadinstitute/single_cell_portal/blob/master/site_figures/metadata_convention/upload_with_metadata_convention.png)  
 
 # Basic Metadata File Format
 
