@@ -4,7 +4,7 @@
 
 **Note:** Required for study visualization.  
  
-[Metadata Convention](Metadata-File#metadata-convention)  
+[SCP Conventional File Format (recommended)](Metadata-File#scp-conventional-file-format)  
 [Example Conventional Metadata File](Metadata-File#Example-Conventional-Metadata-File)  
 [Metadata Validation Rules](Metadata-File#Metadata-Validation-Rules)  
 [Required Conventional Metadata](Metadata-File#Required-Conventional-Metadata)  
@@ -13,7 +13,7 @@
 
 
 
-# Metadata Convention
+# SCP Conventional File Format
 The Single Cell Portal Metadata Convention defines a set of metadata terms that are intended to be used in a consistent manner across participating studies within the Portal. Where possible, the Metadata Convention uses established biomedical ontologies for the communication of complex domain information in a clear and concise manner. For simpler concepts, controlled lists of terms are used to ensure the data is uniform across participating studies.  
 
 While usage of the SCP Metadata Convention is optional, using the SCP Metadata Convention will enable your data to be discovered through our upcoming advanced metadata search interface. When metadata files for an SCP study are ingested using the SCP Metadata Convention, extra validation steps are applied to ensure your metadata conforms to the requirements of the metadata convention. Note that non-Metadata Convention metadata is not stored for advanced metadata search. 
