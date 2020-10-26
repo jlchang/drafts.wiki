@@ -19,8 +19,11 @@ The Single Cell Portal Metadata Convention defines a set of metadata terms that 
 
 While usage of the SCP Metadata Convention is optional, using the SCP Metadata Convention will enable your data to be discovered through our upcoming advanced metadata search interface. When metadata files for an SCP study are ingested using the SCP Metadata Convention, extra validation steps are applied to ensure your metadata conforms to the requirements of the metadata convention. Note that non-Conventional metadata is not stored for advanced metadata search. 
 
-Conventional metadata files must:
-
+Conventional metadata files must: 
+* follow [Basic Metadata File Format](Metadata-File#Basic-Metadata-File-Format) 
+* include all [Required Conventional Metadata](Metadata-File#Required-Conventional-Metadata)  
+* follow [Metadata Validation Rules](Metadata-File#Metadata-Validation-Rules) 
+* be uploaded to the Portal using [Metadata Validation](Metadata-File#Metadata-Validation)  
 
 # Required Conventional Metadata  
 Studies uploaded using the SCP [Metadata convention](https://github.com/broadinstitute/scp-ingest-pipeline/blob/development/schema/alexandria_convention/alexandria_convention_schema.tsv) must include the following required metadata:
