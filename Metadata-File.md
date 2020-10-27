@@ -19,7 +19,7 @@ Metadata will be available to paint cell plots. Categorical metadata will paint 
 
 If categorical metadata is currently being viewed and a gene is searched, the gene will be viewed as boxplots, each boxplot of cells a group in the metadata. If continuous metadata is currently being viewed, the gene will be plotted against the metadata as a scatter plot.  
 
-There is no restriction on the number of metadata to make available. These metadata will be globally available to all plots; if you would like metadata to be restricted to a specific plot of cells, include it in the cluster file used to make that specific plot. To make metadata available for advanced search, submit metadata in [SCP Conventional File Format](Metadata-File#scp-conventional-file-format).
+There is no restriction on the number of metadata to make available. These metadata will be globally available to all plots (for metadata with more than one and up to one hundred unique values); if you would like metadata to be restricted to a specific plot of cells, include it in the cluster file used to make that specific plot. To make metadata available for advanced search, submit metadata in [SCP Conventional File Format](Metadata-File#scp-conventional-file-format).
 
 **Note:** Required for study visualization. 
 
@@ -27,7 +27,7 @@ There is no restriction on the number of metadata to make available. These metad
 
 Single Cell Portal offers search across all studies with SCP Conventional Metadata using a faceted search interface:  
 <img src="https://user-images.githubusercontent.com/6005195/97318297-17bb6f80-1842-11eb-870f-16b45cb8299f.png" width=60% />  
-To make study data available as part of faceted search, submitted metadata files need to use SCP Conventional header names and supply values from designated ontologies or controlled lists as described below.
+To make study data available as part of faceted search, submitted metadata files need to use SCP Conventional header names for common search metadata (Species, Organ, Disease etc) and supply values from designated ontologies or controlled lists as described below. Study owners are welcome to include non-Conventional metadata which are also made available for painting cells in plots.
 
 # SCP Conventional File Format
 The Single Cell Portal Metadata Convention defines a set of metadata terms that are intended to be used in a consistent manner across participating studies within the Portal. Where possible, the Metadata Convention uses established biomedical ontologies for the communication of complex domain information in a clear and concise manner. For simpler concepts, controlled lists of terms are used to ensure the data is uniform across participating studies.  
