@@ -53,7 +53,7 @@ sex | controlled list (enum) | one of ["male", "female", "mixed", "unknown"]
 
 biosample_id and donor_id are identifiers assigned by the study owner to associate cells in a study to their biosample and/or donor, respectively.  
 
-Inclusion of ontology_label metadata allows validation that the submitted ontology ID is the intended the ontology term.  
+Inclusion of ontology_label metadata allows validation of required metadata to ensure the submitted ontology ID is the intended ontology term.  
  
 # Recommended Conventional Metadata 
 Metadata Name | Type | Description
@@ -66,16 +66,16 @@ Additional optional convention metadata are listed in the SCP [Metadata conventi
 # Metadata Validation Rules  
 Metadata files uploaded using the SCP Metadata convention are validated for the following properties:
 * Metadata names 
-  * must exactly match Metadata Name in metadata convention for metadata to be added to the query database
+  * must **exactly match** Metadata Name in metadata convention for metadata to be added to the query database
   * non-metadata convention names may only have alphanumeric characters or underscore
 * Ontology terms must
   * be correctly formatted ("&lt;ontology name&gt;_&lt;numeric ID&gt;" or "&lt;ontology name&gt;:&lt;numeric ID&gt;") 
     * example: MONDO_0000001 or MONDO:0000001
   * exist in the expected metadata ontology, validated through [EBI OLS](https://www.ebi.ac.uk/ols/index).
   * supply the human-readable label ontology label for the provided ontology ID, if the metadata is Required (&lt;metadata attribute&gt;__ontology_label &lt;- note the usage of double underscore) 
-* Ontology labels must exactly match the label in [EBI OLS](https://www.ebi.ac.uk/ols/index)
-* Metadata with controlled lists (type = enum) must match one of the enumerated values.
-* Metadata provided must match their type declarations in the metadata convention.
+* Ontology labels must **exactly match** the label in [EBI OLS](https://www.ebi.ac.uk/ols/index)
+* Metadata with controlled lists (type = enum) must **exactly match** one of the enumerated values.
+* Metadata values provided must match their type and class declarations in the [metadata convention](https://github.com/broadinstitute/scp-ingest-pipeline/blob/development/schema/alexandria_convention/alexandria_convention_schema.tsv).
 
 # Example Conventional Metadata File 
 [Example Conventional Metadata File](https://raw.githubusercontent.com/broadinstitute/single_cell_portal/master/demo_data/mc_compliant_metadata_example.tsv) 
