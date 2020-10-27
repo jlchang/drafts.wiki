@@ -1,7 +1,7 @@
 ## Metadata file
 
 [Purpose of the metadata file](Metadata-File#Purpose)  
-[Making metadata accessible for Advanced Search](Metadata-File#Metadata-powered-Advanced-Search)  
+* [Making metadata accessible for Advanced Search](Metadata-File#Metadata-powered-Advanced-Search)  
 [SCP Conventional File Format (recommended)](Metadata-File#scp-conventional-file-format)  
 * [Required Conventional Metadata](Metadata-File#Required-Conventional-Metadata)  
 * [Metadata Validation Rules](Metadata-File#Metadata-Validation-Rules)  
@@ -23,6 +23,8 @@ There is no restriction on the number of metadata to make available. These metad
 **Note:** Required for study visualization. 
 
 # Metadata-powered Advanced Search
+
+Single Cell Portal offers 
 
 # SCP Conventional File Format
 The Single Cell Portal Metadata Convention defines a set of metadata terms that are intended to be used in a consistent manner across participating studies within the Portal. Where possible, the Metadata Convention uses established biomedical ontologies for the communication of complex domain information in a clear and concise manner. For simpler concepts, controlled lists of terms are used to ensure the data is uniform across participating studies.  
