@@ -27,7 +27,7 @@ There is no restriction on the number of metadata to make available. These metad
 
 Single Cell Portal offers search across all studies with SCP Conventional Metadata using a faceted search interface:  
 <img src="https://user-images.githubusercontent.com/6005195/97318297-17bb6f80-1842-11eb-870f-16b45cb8299f.png" width=60% />  
-To make study data available as part of faceted search, submitted metadata files need to use SCP Conventional header names for common search metadata (Species, Organ, Disease etc) and supply values from designated ontologies or controlled lists as described below. Study owners are welcome to include non-Conventional metadata which are also made available for painting cells in plots.
+To make study data available as part of advanced search, submitted metadata files need to use SCP Conventional header names for common search metadata (Species, Organ, Disease etc) and supply values from designated ontologies or controlled lists as described below. Study owners are welcome to include non-Conventional metadata which will not be part of advanced search but is available for painting cells in plots.
 
 # SCP Conventional File Format
 The Single Cell Portal Metadata Convention defines a set of metadata terms that are intended to be used in a consistent manner across participating studies within the Portal. Where possible, the Metadata Convention uses established biomedical ontologies for the communication of complex domain information in a clear and concise manner. For simpler concepts, controlled lists of terms are used to ensure the data is uniform across participating studies.  
@@ -50,17 +50,21 @@ biosample_id | string | unique identifier for each sample in the study
 donor_id | string | unique identifier for each biosample donor in the study
 species | ontology | ontology identifier from [NCBItaxon](https://www.ebi.ac.uk/ols/ontologies/ncbitaxon)
 species__ontology_label | ontology_label | ontology label from [NCBItaxon](https://www.ebi.ac.uk/ols/ontologies/ncbitaxon)
-disease | ontology | ontology identifier from [MONDO](https://www.ebi.ac.uk/ols/ontologies/mondo) or [PATO](https://www.ebi.ac.uk/ols/ontologies/pato) (if no disease, use ontology ID "PATO_0000461")
-disease__ontology_label | ontology_label | ontology label from [MONDO](https://www.ebi.ac.uk/ols/ontologies/mondo) or [PATO](https://www.ebi.ac.uk/ols/ontologies/pato) (if no disease, use ontology label "normal")
+disease | ontology* | ontology identifier from [MONDO](https://www.ebi.ac.uk/ols/ontologies/mondo) or [PATO](https://www.ebi.ac.uk/ols/ontologies/pato) (if no disease, use ontology ID "PATO_0000461")
+disease__ontology_label | ontology_label* | ontology label from [MONDO](https://www.ebi.ac.uk/ols/ontologies/mondo) or [PATO](https://www.ebi.ac.uk/ols/ontologies/pato) (if no disease, use ontology label "normal")
 organ | ontology | ontology identifier from [Uberon](https://www.ebi.ac.uk/ols/ontologies/uberon)
 organ__ontology_label | ontology_label | ontology label from [Uberon](https://www.ebi.ac.uk/ols/ontologies/uberon)
 library_preparation_protocol | ontology | ontology identifier from [Experimental Factor ontology:library preparation](https://www.ebi.ac.uk/ols/ontologies/efo/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000711)
 library_preparation_protocol__ontology_label | ontology_label | ontology label from [Experimental Factor ontology:library preparation](https://www.ebi.ac.uk/ols/ontologies/efo/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000711)
 sex | controlled list (enum) | one of ["male", "female", "mixed", "unknown"]
 
+*multiple values allowed - see [Array valued metadata](https://alexandria-scrna-data-library.readthedocs.io/en/latest/metadata.html#array-valued-metadata)
+
 biosample_id and donor_id are identifiers assigned by the study owner to associate cells in a study to their biosample and/or donor, respectively.  
 
 Inclusion of ontology_label metadata allows validation of required metadata to ensure the submitted ontology ID is the intended ontology term.  
+
+
  
 # Recommended Conventional Metadata 
 Metadata Name | Type | Description
@@ -68,7 +72,7 @@ Metadata Name | Type | Description
 cell_type | ontology | ontology identifier from [Cell Ontology](https://www.ebi.ac.uk/ols/ontologies/cl)
 cell_type__ontology_label | ontology_label | ontology label from [Cell Ontology](https://www.ebi.ac.uk/ols/ontologies/cl)
 
-Additional optional convention metadata are listed in the SCP [Metadata convention](https://github.com/broadinstitute/scp-ingest-pipeline/blob/development/schema/alexandria_convention/alexandria_convention_schema.tsv) 
+Additional optional convention metadata are listed in the SCP [Metadata convention](https://github.com/broadinstitute/scp-ingest-pipeline/blob/development/schema/alexandria_convention/alexandria_convention_schema.tsv) with documentation on [convention components](https://alexandria-scrna-data-library.readthedocs.io/en/latest/metadata.html#metadata-categories) and [additional guidance on usage](https://alexandria-scrna-data-library.readthedocs.io/en/latest/metadata.html#metadata-with-complex-dependencies). 
 
 # Metadata Validation Rules  
 Metadata files uploaded using the SCP Metadata convention are validated for the following properties:
