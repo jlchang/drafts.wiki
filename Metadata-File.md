@@ -12,7 +12,7 @@
 [Basic Metadata File Format](Metadata-File#Basic-Metadata-File-Format)  
 [](Metadata-File#)  
 
-# Purpose
+## Purpose
 A metadata file provides metadata describing cells in the study. The metadata provided in this file are interpreted as either "group" (categorical/factor) or "numeric" (continuous) data. These metadata are available throughout the visualization portal.  
 
 Metadata will be available to paint cell plots. Categorical metadata will paint the cells with discrete color panels (as discrete groups, each with their own color). Continuous metadata will paint cells as a gradient of color. These metadata not only determine color on plots of cells, but also are used when viewing genes across cells.  
@@ -23,13 +23,13 @@ There is no restriction on the number of metadata to make available. These metad
 
 **Note:** Required for study visualization. 
 
-# Metadata-powered Advanced Search
+### Metadata-powered Advanced Search
 
 Single Cell Portal offers search across all studies with SCP Conventional Metadata using a faceted search interface:  
 <img src="https://user-images.githubusercontent.com/6005195/97318297-17bb6f80-1842-11eb-870f-16b45cb8299f.png" width=60% />  
 To make study data available as part of advanced search, submitted metadata files need to use SCP Conventional header names for common search metadata (Species, Organ, Disease etc) and supply values from designated ontologies or controlled lists as described below. Study owners are welcome to include non-Conventional metadata which will not be part of advanced search but is available for painting cells in plots.
 
-# SCP Conventional File Format
+## SCP Conventional File Format
 The Single Cell Portal Metadata Convention defines a set of metadata terms that are intended to be used in a consistent manner across participating studies within the Portal. Where possible, the Metadata Convention uses established biomedical ontologies for the communication of complex domain information in a clear and concise manner. For simpler concepts, controlled lists of terms are used to ensure the data is uniform across participating studies.  
 
 While usage of the SCP Metadata Convention is optional, using the SCP Metadata Convention will enable your data to be discovered through our advanced search interface. When metadata files for an SCP study are validated against the SCP Metadata Convention, extra steps are applied to ensure submitted metadata conforms to the requirements of the metadata convention. Note that non-Conventional metadata is not stored for advanced search. 
@@ -40,7 +40,7 @@ Conventional metadata files must:
 * follow [Metadata Validation Rules](Metadata-File#Metadata-Validation-Rules) 
 * be uploaded to the Portal with [Metadata Validation](Metadata-File#Metadata-Validation)  
 
-# Required Conventional Metadata  
+### Required Conventional Metadata  
 Studies uploaded using the SCP Metadata convention must include the following required metadata:
 
 Metadata Name | Content | Description
@@ -66,7 +66,7 @@ Inclusion of ontology_label metadata allows validation of required metadata to e
 
 
  
-# Recommended Conventional Metadata 
+### Recommended Conventional Metadata 
 Metadata Name | Type | Description
 ---- |:----:| :----
 cell_type | ontology | ontology identifier from [Cell Ontology](https://www.ebi.ac.uk/ols/ontologies/cl)
@@ -74,7 +74,7 @@ cell_type__ontology_label | ontology_label | ontology label from [Cell Ontology]
 
 Additional optional convention metadata are listed in the SCP [Metadata convention](https://github.com/broadinstitute/scp-ingest-pipeline/blob/development/schema/alexandria_convention/alexandria_convention_schema.tsv) with documentation on [convention components](https://alexandria-scrna-data-library.readthedocs.io/en/latest/metadata.html#metadata-categories) and [additional guidance on usage](https://alexandria-scrna-data-library.readthedocs.io/en/latest/metadata.html#metadata-with-complex-dependencies). 
 
-# Metadata Validation Rules  
+### Metadata Validation Rules  
 Metadata files uploaded using the SCP Metadata convention are validated for the following properties:
 * Metadata names 
   * must **exactly match** Metadata Name in metadata convention for metadata to be added to the query database
@@ -88,17 +88,17 @@ Metadata files uploaded using the SCP Metadata convention are validated for the 
 * Metadata with controlled lists (type = enum) must **exactly match** one of the enumerated values.
 * Metadata values provided must match their type and class declarations in the [metadata convention](https://github.com/broadinstitute/scp-ingest-pipeline/blob/development/schema/alexandria_convention/alexandria_convention_schema.tsv).
 
-# Example Conventional Metadata File 
+### Example Conventional Metadata File 
 [Example Conventional Metadata File](https://raw.githubusercontent.com/broadinstitute/single_cell_portal/master/demo_data/mc_compliant_metadata_example.tsv) 
 
 The example conventional metadata file demonstrates a study with 5 samples from 3 donors. The "mouse1" donor contributes two samples "mm1_lymph" and "mm1_blood". The sample collection had both normal (PATO_0000461) samples and disease samples. The cells in this metadata file were annotated with the optional cell_type metadata, so that cells from this study are findable through the Cell Type facet of advanced search if the metadata file is validated against the metadata convention.
 
-# Metadata Validation  
-## How to upload your metadata file with the metadata convention (File upload wizard interface):
+### Metadata Validation  
+#### How to upload your metadata file with the metadata convention (File upload wizard interface):
 To validate your metadata file against the metadata convention, select the "yes" option.
 ![](https://github.com/broadinstitute/single_cell_portal/blob/master/site_figures/metadata_convention/upload_with_metadata_convention.png)  
 
-# Basic Metadata File Format
+## Basic Metadata File Format
 
 The basic SCP metadata file format is a tab delimited file with one required column and two required rows.
 
