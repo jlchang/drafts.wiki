@@ -89,7 +89,7 @@ Metadata files uploaded using the SCP Metadata convention are validated for the 
 * Metadata values provided must match their type and class declarations in the [metadata convention](https://github.com/broadinstitute/scp-ingest-pipeline/blob/development/schema/alexandria_convention/alexandria_convention_schema.tsv).
 
 ### Example Conventional Metadata File 
-[Example Conventional Metadata File](https://raw.githubusercontent.com/broadinstitute/single_cell_portal/master/demo_data/mc_compliant_metadata_example.tsv) 
+[Example Conventional Metadata File](https://github.com/broadinstitute/single_cell_portal/blob/master/demo_data/mc_compliant_metadata_example.tsv) 
 
 The example conventional metadata file demonstrates a study with 5 samples from 3 donors. The "mouse1" donor contributes two samples "mm1_lymph" and "mm1_blood". The sample collection had both normal (PATO_0000461) samples and disease samples. The cells in this metadata file were annotated with the optional cell_type metadata, so that cells from this study are findable through the Cell Type facet of advanced search if the metadata file is validated against the metadata convention.
 
