@@ -20,7 +20,7 @@ Metadata will be available to paint cell plots. Categorical metadata will paint 
 
 If categorical metadata is currently being viewed and a gene is searched, the gene will be viewed as boxplots, each boxplot of cells a group in the metadata. If continuous metadata is currently being viewed, the gene will be plotted against the metadata as a scatter plot.  
 
-There is no restriction on the number of metadata to make available. These metadata will be globally available to all plots (for metadata with more than one and up to one hundred unique values); if you would like metadata to be restricted to a specific plot of cells, include it in the cluster file used to make that specific plot. To make metadata available for advanced search, submit metadata in [SCP Conventional File Format](Metadata-File#scp-conventional-file-format).
+There is no restriction on the number of metadata to make available. These metadata will be globally available to all plots (for metadata with more than one and up to two hundred unique values); if you would like metadata to be restricted to a specific plot of cells, include it in the cluster file used to make that specific plot. To make metadata available for advanced search, submit metadata in [SCP Conventional File Format](Metadata-File#scp-conventional-file-format).
 
 **Note:** Required for study visualization. 
 
