@@ -37,7 +37,7 @@ While usage of the SCP Metadata Convention is optional, using the SCP Metadata C
 
 ### Conventional metadata file anatomy
 <img src="https://user-images.githubusercontent.com/6005195/97575410-0f3e7280-19c3-11eb-91aa-8cbd44514500.png" width=75% />  
-
+<p>
 
 Conventional metadata files must: 
 * have NAME and TYPE rows (as described in [Legacy Metadata File Format](Metadata-File#Legacy-Metadata-File-Format))  
