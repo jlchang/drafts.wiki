@@ -3,13 +3,14 @@
 [Purpose of the metadata file](Metadata-File#Purpose)  
 * [Making metadata accessible for Advanced Search](Metadata-File#Metadata-powered-Advanced-Search)  
 
-[SCP Conventional File Format (recommended)](Metadata-File#scp-conventional-file-format)  
+[SCP Conventional File Format (recommended)](Metadata-File#scp-conventional-file-format) 
+* [Anatomy of an SCP Conventional Metadata File](Metadata-File#Conventional-metadata-file-anatomy)   
 * [Required Conventional Metadata](Metadata-File#Required-Conventional-Metadata)  
 * [Metadata Validation Rules](Metadata-File#Metadata-Validation-Rules)  
 * [Example Conventional Metadata File](Metadata-File#Example-Conventional-Metadata-File)  
 * [Metadata Validation](Metadata-File#Metadata-Validation)  
 
-[Basic Metadata File Format](Metadata-File#Basic-Metadata-File-Format)  
+[Legacy Metadata File Format](Metadata-File#Legacy-Metadata-File-Format)  
 [](Metadata-File#)  
 
 ## Purpose
@@ -34,8 +35,13 @@ The Single Cell Portal Metadata Convention defines a set of metadata terms that 
 
 While usage of the SCP Metadata Convention is optional, using the SCP Metadata Convention will enable your data to be discovered through our advanced search interface. When metadata files for an SCP study are validated against the SCP Metadata Convention, extra steps are applied to ensure submitted metadata conforms to the requirements of the metadata convention. Note that non-Conventional metadata is not stored for advanced search. 
 
+### Conventional metadata file anatomy
+<img src="https://user-images.githubusercontent.com/6005195/97575410-0f3e7280-19c3-11eb-91aa-8cbd44514500.png" width=75% />  
+
+
 Conventional metadata files must: 
-* follow [Basic Metadata File Format](Metadata-File#Basic-Metadata-File-Format) 
+* have NAME and TYPE rows (as described in [Legacy Metadata File Format](Metadata-File#Legacy-Metadata-File-Format))  
+* provide cell names in column 1 of the expression file, ensuring cell names exactly match cell names in other study files 
 * include all [Required Conventional Metadata](Metadata-File#Required-Conventional-Metadata)  
 * follow [Metadata Validation Rules](Metadata-File#Metadata-Validation-Rules) 
 * be uploaded to the Portal with [Metadata Validation](Metadata-File#Metadata-Validation)  
@@ -45,7 +51,7 @@ Studies uploaded using the SCP Metadata convention must include the following re
 
 Metadata Name | Content | Description
 ---- |:----:| :----
-NAME | string | unique identifier for each cell in the study, must be first column in metadata file
+Name | string | unique identifier for each cell in the study, must be first column in metadata file
 biosample_id | string | unique identifier for each sample in the study
 donor_id | string | unique identifier for each biosample donor in the study
 species | ontology | ontology identifier from [NCBItaxon](https://www.ebi.ac.uk/ols/ontologies/ncbitaxon)
@@ -98,12 +104,12 @@ The example conventional metadata file demonstrates a study with 5 samples from 
 To validate your metadata file against the metadata convention, select the "yes" option.
 ![](https://github.com/broadinstitute/single_cell_portal/blob/master/site_figures/metadata_convention/upload_with_metadata_convention.png)  
 
-## Basic Metadata File Format
+## Legacy Metadata File Format
 
-The basic SCP metadata file format is a tab delimited file with one required column and two required rows.
+The legacy SCP metadata file format is a tab delimited file with one required column and two required rows.
 
 _Columns:_ The first column is required and contains cell names; one should include all cells given in the expression file. Additional columns are different metadata to be viewed. **Please note, cell names should match other cell names in other study files**
 
 _Rows:_ The first of the two rows starts with the entry "NAME", after this the name of the metadata contained in each column is given. This is the name users will see and select in the portal. The second row starts with "TYPE" and then contains the value "group" or "numeric" describing the column of metadata. Additional rows describe a cell, given first a cell name and then metadata entries. The cell names should match cell names in other files. For non-convention metadata please try to use descriptive metadata, naming groups in ways others will understand as they view them. Please use only alphanumeric characters and underscore.
 
-[Example Basic Metadata File](https://raw.githubusercontent.com/broadinstitute/single_cell_portal/master/demo_data/metadata_example.txt)
+[Example Legacy Metadata File](https://raw.githubusercontent.com/broadinstitute/single_cell_portal/master/demo_data/metadata_example.txt)
