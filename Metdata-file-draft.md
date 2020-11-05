@@ -25,8 +25,13 @@ The Single Cell Portal Metadata Convention defines a set of metadata terms that 
 
 While usage of the SCP Metadata Convention is optional, using the SCP Metadata Convention will enable your data to be discovered through our advanced search interface. When metadata files for an SCP study are validated against the SCP Metadata Convention, extra steps are applied to ensure submitted metadata conforms to the requirements of the metadata convention. Note that non-Conventional metadata is not stored for advanced search. 
 
+### Conventional metadata file anatomy  
+<img src="https://raw.githubusercontent.com/broadinstitute/single_cell_portal/jlc_mc_example_image/site_figures/metadata_file/mc_compliant_metadata_image.jpg" width=90% />  
+<p>
+
 Conventional metadata files must: 
-* follow [Basic Metadata File Format](Metadata-File#Basic-Metadata-File-Format) 
+* have NAME and TYPE rows (as described in [Legacy Metadata File Format](Metadata-File#Legacy-Metadata-File-Format))  
+* provide cell names in column 1 of the expression file, ensuring cell names exactly match cell names in other study files 
 * include all [Required Conventional Metadata](Metadata-File#Required-Conventional-Metadata)  
 * follow [Metadata Validation Rules](Metadata-File#Metadata-Validation-Rules) 
 * be uploaded to the Portal with [Metadata Validation](Metadata-File#Metadata-Validation)  
