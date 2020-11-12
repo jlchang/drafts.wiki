@@ -39,6 +39,8 @@ While usage of the SCP Metadata Convention is optional, using the SCP Metadata C
 <img src="https://raw.githubusercontent.com/broadinstitute/single_cell_portal/jlc_mc_example_image/site_figures/metadata_file/mc_compliant_metadata_image_crop.jpg" />  
 <p>
 
+[Link to full size image](https://github.com/broadinstitute/single_cell_portal/blob/58a6db3e505e6eba84983c5ba96f46a0a178e7ae/site_figures/metadata_file/mc_compliant_metadata_image_crop.jpg)
+
 Conventional metadata files must: 
 * have NAME and TYPE rows (as described in [Legacy Metadata File Format](Metadata-File#Legacy-Metadata-File-Format))  
 * provide cell names in column 1 of the expression file, ensuring cell names exactly match cell names in other study files 
