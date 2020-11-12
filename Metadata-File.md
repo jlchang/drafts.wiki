@@ -39,7 +39,7 @@ While usage of the SCP Metadata Convention is optional, using the SCP Metadata C
 <img src="https://raw.githubusercontent.com/broadinstitute/single_cell_portal/jlc_mc_example_image/site_figures/metadata_file/mc_compliant_metadata_image_crop.jpg" />  
 <p>
 
-[Link to full size image](https://github.com/broadinstitute/single_cell_portal/blob/58a6db3e505e6eba84983c5ba96f46a0a178e7ae/site_figures/metadata_file/mc_compliant_metadata_image_crop.jpg)
+[Link to full size Conventional metadata file anatomy image](https://github.com/broadinstitute/single_cell_portal/blob/58a6db3e505e6eba84983c5ba96f46a0a178e7ae/site_figures/metadata_file/mc_compliant_metadata_image_full.jpg)
 
 Conventional metadata files must: 
 * have NAME and TYPE rows (as described in [Legacy Metadata File Format](Metadata-File#Legacy-Metadata-File-Format))  
